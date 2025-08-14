@@ -10,7 +10,35 @@
                     {{ $team->city }}
                 </p>
             </div>
+            <button wire:click="playGame" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-75">
+                    Play Game
+            </button>
         </div>
+
+    @if ($gameResult)
+    <div class="mt-6 p-6 bg-gray-100 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 shadow sm:rounded-lg">
+        <h3 class="text-xl font-bold text-center dark:text-white">Final Score</h3>
+        <p class="text-4xl font-bold text-center mt-2 dark:text-white">
+            {{ $gameResult['final_score'] }}
+        </p>
+        <p class="text-lg text-center mt-2 font-semibold {{ $gameResult['winner']->id === $team->id ? 'text-green-500' : 'text-red-500' }}">
+            {{ $gameResult['winner']->id === $team->id ? 'YOU WON!' : 'YOU LOST' }}
+        </p>
+
+        <div class="mt-6 space-y-4">
+            @foreach ($gameResult['play_log'] as $quarter => $plays)
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-gray-200 border-b border-gray-300 dark:border-gray-600 pb-1 mb-2">{{ $quarter }}</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        @foreach ($plays as $play)
+                            <li>{{ $play }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
 
         <div class="mt-6 p-6 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
             <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Player Roster</h3>

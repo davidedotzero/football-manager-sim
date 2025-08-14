@@ -37,4 +37,22 @@ class Team extends Model
     {
         return $this->hasMany(Player::class);
     }
+
+    // ความสัมพันธ์กับ Lineup Assignments ทั้งหมด
+    public function lineupAssignments(): HasMany
+    {
+        return $this->hasMany(LineupAssignment::class);
+    }
+
+    // เมธอดช่วยเหลือเพื่อดึงเฉพาะชุดทีมบุก
+    public function offenseSquad()
+    {
+        return $this->lineupAssignments()->where('unit', 'offense')->orderBy('depth');
+    }
+
+    // เมธอดช่วยเหลือเพื่อดึงเฉพาะชุดทีมรับ
+    public function defenseSquad()
+    {
+        return $this->lineupAssignments()->where('unit', 'defense')->orderBy('depth');
+    }
 }
